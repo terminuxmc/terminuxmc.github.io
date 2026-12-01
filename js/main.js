@@ -14,10 +14,11 @@ TMC.num = (n) => {
   return (Math.round(n * 1000) / 1000).toLocaleString("en-US", { maximumFractionDigits: 3 });
 };
 
+const BUILD = (document.currentScript && new URL(document.currentScript.src, location.href).search) || "";
 const cache = {};
 TMC.loadJson = (path) => {
   if (!cache[path]) {
-    cache[path] = fetch(path).then((r) => {
+    cache[path] = fetch(path + BUILD).then((r) => {
       if (!r.ok) throw new Error(path + " " + r.status);
       return r.json();
     });
